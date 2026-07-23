@@ -1,0 +1,26 @@
+A -> BCd | aB^a
+B -> bB | e^e
+C -> cA | e^e
+
+FIRST(e) = {e}
+FIRST(cA) = {c}
+FIRST(bB) = {b}
+FIRST(aB) = {a}
+
+
+
+
+
+S^$ -> ABC^a,b,c | CA
+A^b -> aA^a | Ca^ab | e^e
+B -> bB^b | c^c
+C^a -> AbC^a,b | e^e
+
+FIRST(AbC) = FIRST(A) u B
+FIRST(CA) = FIRST(C) u FIRST(A)
+FIRST(Ca) = FIRST(C) u {a}
+FIRST(ABC) = FIRST(A) u {b,c}
+
+FOLLOW(S) = {$}
+FOLLOW(C) = {a}
+FOLLOW(A) = {b}
